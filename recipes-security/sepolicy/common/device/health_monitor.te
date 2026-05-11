@@ -43,7 +43,8 @@ gen_require(`
   type sysctl_vm_t;
   type default_t;
   type diag_device_t;
- type device_t;
+  type device_t;
+  type qcmap_tmp_t;
   class service { start status stop reload };
 ')
 
@@ -128,6 +129,9 @@ allow health_monitor_t default_t:dir { search read open getattr };
 search_dirs_pattern(health_monitor_t, debugfs_t, debugfs_t)
 
 rw_chr_files_pattern(health_monitor_t, device_t, diag_device_t);
+
+allow health_monitor_t qcmap_tmp_t:file { read getattr execute open execute_no_trans };
+allow health_monitor_t qcmap_tmp_t:dir { read search };
 
 allow health_monitor_t qcmap_var_run_t:dir search;
 allow health_monitor_t ipacm_var_run_t:dir search;
