@@ -35,6 +35,7 @@ gen_require(`
   type system_dbusd_var_run_t;
   type power_unit_t;
   type system_dbusd_t;
+  type sysctl_vm_t;
   class service { start status stop reload };
 ')
 
