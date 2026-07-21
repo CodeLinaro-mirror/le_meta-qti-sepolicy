@@ -24,10 +24,10 @@
 # WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-#Changes from Qualcomm Technologies, Inc. are provided under the following license:
-#Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-#SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear.
 
 policy_module(ipacm, 1.0)
 
@@ -81,7 +81,16 @@ gen_require(`
        type tlpd_t;
        type cert_t;
        class unix_stream_socket { connectto };
+       type sysfs_ipa_rc_t;
+       type health_monitor_t;
 ')
+
+allow  health_monitor_t ipacm_var_run_t:file { open read getattr };
+allow unconfined_t sysfs_ipa_rc_t:dir  { read search open getattr };
+allow unconfined_t sysfs_ipa_rc_t:file { read write open getattr };
+
+allow health_monitor_t sysfs_ipa_rc_t:dir { read search open getattr };
+allow health_monitor_t sysfs_ipa_rc_t:file { read write open getattr };
 
 dontaudit ipacm_t self:capability { setuid setgid };
 dontaudit ipacm_t tmpfs_t:dir { search };
