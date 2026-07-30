@@ -119,6 +119,8 @@ allow qcmap_cm_t self:fifo_file rw_fifo_file_perms;
 allow qcmap_cm_t initrc_exec_t:file { read execute open execute_no_trans };
 allow qcmap_cm_t NetworkManager_t:unix_dgram_socket { sendto };
 allow qcmap_cm_t self:netlink_route_socket { nlmsg_write };
+allow qcmap_cm_t system_data_t:file { getattr open read };
+
 ifdef(`init_systemd', `
     allow qcmap_cm_t hostapd_exec_t:service status;
     allow qcmap_cm_t hostapd_cli_exec_t:service status;
