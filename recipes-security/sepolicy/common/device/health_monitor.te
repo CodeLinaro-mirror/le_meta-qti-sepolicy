@@ -45,6 +45,7 @@ gen_require(`
   type diag_device_t;
   type device_t;
   type qcmap_tmp_t;
+  type systemd_logind_var_run_t;
   class service { start status stop reload };
 ')
 
@@ -145,6 +146,7 @@ dbus_system_bus_client(health_monitor_t)
 init_dbus_chat(health_monitor_t)
 allow health_monitor_t self:dbus send_msg;
 allow health_monitor_t dbusd_unit_t:service start;
+allow health_monitor_t systemd_logind_var_run_t:sock_file write;
 
 # setup qwes_ipc socket
 type hm_exec_t;
@@ -168,3 +170,6 @@ dev_write_kmsg(hm_exec_t);
 
 allow hm_exec_t sysfs_t:dir write;
 allow hm_exec_t self:fifo_file { read write };
+allow health_monitor_t self:rawip_socket { create setopt getopt write read ioctl };
+allow health_monitor_t self:capability { setuid net_bind_service setgid kill sys_ptrace net_admin net_raw chown };
+ 
