@@ -69,16 +69,22 @@ gen_require(`
        type qcmap_var_run_t;
        type default_t;
        type qcmap_tmp_t;
-       type unconfined_t;
        class service {status start stop};
        type sysfs_ipa_rc_t;
        type health_monitor_t;
 ')
 
+userdebug_or_eng(`
+  gen_require(`
+    type unconfined_t;
+  ')
+')
 
-allow  health_monitor_t ipacm_var_run_t:file { open read getattr };
-allow unconfined_t sysfs_ipa_rc_t:dir  { read search open getattr };
-allow unconfined_t sysfs_ipa_rc_t:file { read write open getattr };
+allow health_monitor_t ipacm_var_run_t:file { open read getattr };
+userdebug_or_eng(`
+  allow unconfined_t sysfs_ipa_rc_t:dir  { read search open getattr };
+  allow unconfined_t sysfs_ipa_rc_t:file { read write open getattr };
+')
 
 allow health_monitor_t sysfs_ipa_rc_t:dir { read search open getattr };
 allow health_monitor_t sysfs_ipa_rc_t:file { read write open getattr };
