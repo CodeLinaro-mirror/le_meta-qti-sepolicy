@@ -38,6 +38,7 @@ type dloemservice_t;
 type proc_t;
 attribute platform_container_domain;
 type smcinvoke_device_t;
+type tee_device_t;
 type vendor_vm_trusted_device_t;
 type vendor_vm_hlos_device_t;
 type vendor_vm_self_device_t;
@@ -103,6 +104,7 @@ gen_require(`
 ')
 storage_getattr_fixed_disk_dev(tvmroot_t)
 allow tvmroot_t smcinvoke_device_t:chr_file { read write open ioctl };
+allow tvmroot_t tee_device_t:chr_file { read write open ioctl };
 lvm_domtrans(tvmroot_t)
 corecmd_exec_shell(tvmroot_t)
 allow tvmroot_t self:fifo_file write_fifo_file_perms;
@@ -144,6 +146,7 @@ ifdef(`cddrestrict', `
 ')
 
 allow tvmroot_t smcinvoke_device_t:chr_file { getattr read_chr_file_perms };
+allow tvmroot_t tee_device_t:chr_file { getattr read_chr_file_perms };
 allow tvmroot_t vendor_vm_hlos_device_t:chr_file { getattr read_chr_file_perms };
 allow tvmroot_t vendor_vm_self_device_t:chr_file { getattr read_chr_file_perms };
 allow tvmroot_t vendor_vm_trusted_device_t:chr_file { getattr read_chr_file_perms };
