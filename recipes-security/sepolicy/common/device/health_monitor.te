@@ -46,6 +46,7 @@ gen_require(`
   type device_t;
   type qcmap_tmp_t;
   type systemd_logind_var_run_t;
+  type sysctl_net_t;
   class service { start status stop reload };
 ')
 
@@ -172,4 +173,4 @@ allow hm_exec_t sysfs_t:dir write;
 allow hm_exec_t self:fifo_file { read write };
 allow health_monitor_t self:rawip_socket { create setopt getopt write read ioctl };
 allow health_monitor_t self:capability { setuid net_bind_service setgid kill sys_ptrace net_admin net_raw chown };
- 
+allow health_monitor_t sysctl_net_t:dir { search open read };
