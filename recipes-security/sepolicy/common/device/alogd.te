@@ -25,6 +25,10 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 policy_module(alogd, 1.0)
 
 type alogd_t;
@@ -82,6 +86,7 @@ gen_require(`
 ')
 allow initrc_t alogd_sock_t:sock_file setattr;
 dontaudit init_t alogd_sock_t:sock_file read;
+allow init_t alogd_sock_t:sock_file watch;
 
 allow alogd_t etc_t:lnk_file { read_lnk_file_perms };
 allow alogd_t locale_t:dir { search };
