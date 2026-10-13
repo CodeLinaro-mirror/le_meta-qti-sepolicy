@@ -7,9 +7,13 @@ files_type(perf_hal_data_scaling_t);
 dontaudit perf_hal_t self:capability sys_admin;
 
 gen_require(`
+    type perf_hal_data_t;
     type sysfs_cpu_capacity;
     type soc0_gpu_sysfs_t;
 ')
+
+type_transition perf_hal_t perf_hal_data_t:file perf_hal_data_scaling_t "default_values";
+allow perf_hal_t perf_hal_data_scaling_t:file manage_file_perms;
 
 allow perf_hal_t sysfs_cpu_capacity:file read_file_perms;
 allow perf_hal_t soc0_gpu_sysfs_t:file read_file_perms;
