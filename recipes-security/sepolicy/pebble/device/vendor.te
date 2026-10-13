@@ -5,6 +5,9 @@ dontaudit post_boot_script_t self:capability dac_override;
 
 filetrans_pattern(post_boot_script_t, perf_hal_data_t, perf_hal_data_scaling_t, file)
 
+type vendor_dmabuf_sc_tcm_heap_device_t;
+dev_node(vendor_dmabuf_sc_tcm_heap_device_t)
+
 gen_require(`
     type etc_t;
     type overlay_t;
