@@ -4,8 +4,10 @@
 userdebug_or_eng(`
     gen_require(`
         type rfsa_adsp_lib_t;
+        type install_evict_t;
     ')
 
     allow unconfined_t rfsa_adsp_lib_t:dir { add_name remove_name write };
     allow unconfined_t rfsa_adsp_lib_t:file { append create unlink write };
+    allow unconfined_t install_evict_t:file exec_file_perms;
 ')
