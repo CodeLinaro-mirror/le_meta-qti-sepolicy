@@ -37,4 +37,5 @@ userdebug_or_eng(`
 
     # overlay mount triggers sched_setscheduler() check against kernel worker threads.
     allow unconfined_mount_t kernel_t:process setsched;
+    mls_process_write_to_clearance(unconfined_mount_t)
 ')
