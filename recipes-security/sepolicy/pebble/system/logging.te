@@ -3,7 +3,9 @@
 
 gen_require(`
     type proc_psi_t;
+    type syslogd_tmp_t;
 ')
 
 allow syslogd_t proc_psi_t:dir search_dir_perms;
 allow syslogd_t proc_psi_t:file rw_file_perms;
+dontaudit syslogd_t syslogd_tmp_t:file relabelfrom;
