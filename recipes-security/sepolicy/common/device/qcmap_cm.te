@@ -140,6 +140,7 @@ allow qcmap_cm_t initrc_exec_t:file { read execute open execute_no_trans };
 allow qcmap_cm_t NetworkManager_t:unix_dgram_socket { sendto };
 allow qcmap_cm_t self:netlink_route_socket { nlmsg_write };
 allow qcmap_cm_t data_t:file { read open getattr };
+allow qcmap_cm_t system_data_t:file { getattr open read };
 init_rw_utmp(qcmap_cm_t);
 sysnet_signal_dhcpc(qcmap_cm_t);
 sysnet_delete_dhcpc_runtime_files(qcmap_cm_t);
