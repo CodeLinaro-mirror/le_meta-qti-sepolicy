@@ -25,7 +25,7 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
-# Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
 # Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
@@ -41,6 +41,7 @@ init_vendor_domain(port_bridge_t, port_bridge_exec_t)
 gen_require(`
     type debugfs_t;
     type dataqti_ppp_device_t;
+    type usbfs_t;
 ')
 
 type modem_glink_device_t;
@@ -73,3 +74,4 @@ manage_user_data_files(port_bridge_t, port_bridge_data_t)
 
 allow port_bridge_t dataqti_ppp_device_t:chr_file rw_chr_file_perms; #/dev/smd8
 allow port_bridge_t port_bridge_data_usb_t:file { open read write getattr }; #/data/usb/at_w_dun
+allow port_bridge_t usbfs_t:file { read write open ioctl }; #/dev/ffs-dun/ep* (ep0, ep1, ep2, ep3)
