@@ -19,6 +19,7 @@ gen_require(`
     type init_runtime_t;
     type syslogd_runtime_t;
     type devlog_t;
+    type syslogd_t;
     type system_dbusd_runtime_t;
     type cgroup_t;
 ')
@@ -38,6 +39,7 @@ allow post_boot_script_t init_runtime_t:sock_file write;
 allow post_boot_script_t syslogd_runtime_t:dir search;
 allow post_boot_script_t devlog_t:sock_file write;
 allow post_boot_script_t kernel_t:unix_dgram_socket sendto;
+allow post_boot_script_t syslogd_t:unix_dgram_socket sendto;
 allow post_boot_script_t proc_t:filesystem getattr;
 allow post_boot_script_t system_dbusd_runtime_t:dir search;
 allow post_boot_script_t init_t:dir search;
