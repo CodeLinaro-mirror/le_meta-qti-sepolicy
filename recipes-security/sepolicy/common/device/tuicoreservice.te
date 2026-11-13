@@ -143,7 +143,7 @@ allow tuicoreservice_sock_t device_t:filesystem associate;
 allow tuicoreservice_t vendor_vm_hlos_device_t:chr_file read_chr_file_perms;
 dontaudit tuicoreservice_t mnt_t:dir search;
 dontaudit tuicoreservice_t self:capability sys_admin;
-dontaudit init_t tuicoreservice_dev_t:chr_file relabelto;
+allow init_t tuicoreservice_dev_t:chr_file { relabelto relabelfrom };
 
 #needed for /dev/dri dir's s15 context which is accessed by libdrm
 mls_file_read_all_levels(tuicoreservice_t)

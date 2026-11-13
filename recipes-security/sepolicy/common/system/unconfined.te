@@ -217,4 +217,9 @@ userdebug_or_eng(`
         qesdk_adk_access(unconfined_t)
     ')
     logging_send_syslog_msg(unconfined_t)
+
+    gen_require(`
+            type tuicoreservice_dev_t;
+    ')
+    allow unconfined_t tuicoreservice_dev_t:chr_file read_chr_file_perms;
 ')
