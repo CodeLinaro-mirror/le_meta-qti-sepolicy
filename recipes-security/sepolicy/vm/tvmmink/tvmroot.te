@@ -124,6 +124,8 @@ allow tvmroot_t proc_t:file { read };
 # shutdown and reboot vm
 allow tvmroot_t init_t:unix_stream_socket { connectto };
 allow tvmroot_t init_t:dir { search };
+allow tvmroot_t proc_t:filesystem getattr;
+init_read_state(tvmroot_t)
 allow tvmroot_t system_dbusd_runtime_t:dir { search };
 allow tvmroot_t system_dbusd_runtime_t:sock_file { write };
 allow tvmroot_t system_dbusd_t:unix_stream_socket connectto;
