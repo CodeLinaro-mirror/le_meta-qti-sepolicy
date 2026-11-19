@@ -195,6 +195,10 @@ allow ipa_lnx_agent_t qcmap_var_run_t:sock_file write;
 data_filetrans(ipa_lnx_agent_t, ipacm_data_t, dir)
 manage_user_data_files(ipa_lnx_agent_t, ipacm_data_t)
 
+## ipa_lnx_agent access to /proc/sys/vm
+allow ipa_lnx_agent_t sysctl_vm_t:dir search;
+allow ipa_lnx_agent_t sysctl_vm_overcommit_t:file { open read };
+
 ### /var/run sockets
 
 type ipacm_var_run_t;
