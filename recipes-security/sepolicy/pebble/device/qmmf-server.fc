@@ -1,0 +1,7 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+# cam-server is an improved version of qmmf-server, and also being used in upstream projects
+/usr/bin/qti-cam-server        --      gen_context(system_u:object_r:qmmf_server_exec_t,s0)
+
+/vendor/etc/sensors(/.*)?       gen_context(system_u:object_r:vendor_etc_sensors_t,s0)
