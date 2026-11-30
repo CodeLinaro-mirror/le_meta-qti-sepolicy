@@ -22,6 +22,8 @@ gen_require(`
     type syslogd_t;
     type system_dbusd_runtime_t;
     type cgroup_t;
+    type device_t;
+    type gpu_device_t;
 ')
 
 allow post_boot_script_t etc_t:file read_file_perms;
@@ -51,3 +53,7 @@ init_start_generic_units(post_boot_script_t)
 allow post_boot_script_t cgroup_t:dir search;
 allow post_boot_script_t cgroup_t:file write_file_perms;
 corecmd_exec_bin(post_boot_script_t)
+
+# init.post_boot.sh opens /dev/kgsl-3d0 once so KGSL/GMU completes
+# first-open; without it the SoC cannot enter AOSD in suspend.
+read_chr_files_pattern(post_boot_script_t, device_t, gpu_device_t)
