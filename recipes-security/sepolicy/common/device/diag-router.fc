@@ -25,7 +25,12 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 /usr/bin/diag-router       --      gen_context(system_u:object_r:diag-router_exec_t,s0)
+/etc/scripts/coresight_reset_source_sink\.sh -- gen_context(system_u:object_r:coresight_reset_exec_t,s0)
 
 /dev/mhi_pipe_4            -c	   gen_context(system_u:object_r:mhi_pipe_4_t,s0)
 
