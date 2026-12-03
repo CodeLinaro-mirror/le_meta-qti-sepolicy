@@ -25,39 +25,9 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
-#Changes from Qualcomm Technologies, Inc. are provided under the following license:
-#
-#Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-#
-#Redistribution and use in source and binary forms, with or without
-#modification, are permitted (subject to the limitations in the
-#disclaimer below) provided that the following conditions are met:
-#
-#    * Redistributions of source code must retain the above copyright
-#      notice, this list of conditions and the following disclaimer.
-#
-#    * Redistributions in binary form must reproduce the above
-#      copyright notice, this list of conditions and the following
-#      disclaimer in the documentation and/or other materials provided
-#      with the distribution.
-#
-#    * Neither the name of Qualcomm Innovation Center, Inc. nor the names of its
-#      contributors may be used to endorse or promote products derived
-#      from this software without specific prior written permission.
-#
-#NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
-#GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
-#HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
-#WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-#MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
-#IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
-#ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-#DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
-#GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-#INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
-#IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
-#OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
-#IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
 
 policy_module(qcmap_cm, 1.0)
 
@@ -106,7 +76,6 @@ gen_require(`
   type boot_kpi_values_t;
   type kmod_t;
   type NetworkManager_t;
-  type ifconfig_t;
   type dhcpc_t;
   type initrc_exec_t;
   type unreserved_port_t;
@@ -138,7 +107,6 @@ rw_chr_files_pattern(qcmap_cm_t, device_t, datadpo_device_t)
 rw_chr_files_pattern(qcmap_cm_t, device_t, datamtd_device_t)
 
 allow usb_t qcmap_etc_data_t:file { getattr read open };
-allow ifconfig_t qcmap_cm_t:unix_stream_socket { read write };
 allow kmod_t qcmap_cm_t:unix_stream_socket { read write };
 allow qcmap_cm_t brctl_exec_t:file { exec_file_perms };
 allow qcmap_cm_t self:unix_stream_socket { rw_stream_socket_perms connectto };
@@ -205,7 +173,6 @@ qcmap_cm_rw_sock_files(qcmap_cm_t)
 read_write_qcmap_cm_socket_files(kmod_t)
 read_write_qcmap_cm_socket_files(dhcpc_t)
 dev_rw_wireless(qcmap_cm_t)
-read_write_qcmap_cm_socket_files(ifconfig_t)
 networkmanager_read_runtime_files(qcmap_cm_t);
 qcmap_cm_rw_sock_files(qcmap_cm_t)
 qcmap_cm_sendto_unix_dgram_socket(qcmap_cm_t)
@@ -268,7 +235,6 @@ type httpd_data_t;
 user_data_files_type(httpd_data_t)
 qcmap_manage_httpd_data_files(httpd_t)
 
-read_write_qcmap_cm_socket_files(ifconfig_t)
 # /run/resolve.conf
 sysnet_manage_config(qcmap_cm_t)
 
@@ -343,6 +309,7 @@ dontaudit qcmap_cm_t sysfs_t:file { create };
 append_files_pattern(qcmap_cm_t, sysfs_t, boot_kpi_values_t)
 
 #Miscellaneous
+allow iptables_t qcmap_tmp_t:dir search;
 allow iptables_t qcmap_tmp_t:file { read getattr };
 allow iptables_t qcmap_cm_t:unix_stream_socket { read write };
 allow qcmap_cm_t sysdevice_sysfs_t:file { read open };
@@ -406,6 +373,8 @@ dontaudit avahi_t etc_t:file {map};
 ##### DNSMASQ
 manage_files_pattern(qcmap_cm_t, systemd_resolved_var_run_t, systemd_resolved_var_run_t);
 allow init_t qcmap_etc_data_t:dir { getattr search write };
+# pidof enumerates /proc/<pid> directories, whose label is each process domain.
+allow qcmap_cm_t domain:dir read;
 # allow qcmap_cm_t { dnsmasq_t iptables_t ifconfig_t }:process { noatsecure };
 allow { iptables_t dnsmasq_t } qcmap_cm_t:{ netlink_route_socket packet_socket } { read write };
 data_rw_system_data_files(dnsmasq_t, qcmap_etc_data_t)
@@ -455,6 +424,7 @@ kernel_search_fs_sysctls(qcmap_cm_t)
 kernel_rw_fs_sysctls(qcmap_cm_t)
 ##### Reboot the device
 allow qcmap_cm_t init_t:unix_stream_socket { connectto };
+allow qcmap_cm_t init_t:dir read;
 
 systemd_start_power_units(qcmap_cm_t)
 systemd_status_power_units(qcmap_cm_t)
@@ -498,6 +468,7 @@ gen_require(`
   type var_run_t;
   type devlog_t;
   type etc_t;
+  type kernel_t;
   type proc_t;
   type proc_net_t;
   type hostapd_cli_exec_t;
@@ -654,10 +625,7 @@ kernel_read_system_state(brctl_t)
 kernel_read_kernel_sysctls(qcmap_cm_t)
 dontaudit brctl_t self:capability sys_module;
 dontaudit brctl_t initrc_t:unix_stream_socket { read write };
-allow ifconfig_t firmware_t:dir { search };
 allow NetworkManager_t system_data_t:lnk_file { read };
 allow qcmap_cm_t firmware_t:dir { read search };
 allow qcmap_cm_t firmware_t:file { read open };
-dontaudit ifconfig_t sysdevice_sysfs_t:file { read };
-dontaudit ifconfig_t ipa_fw_device_t:chr_file { read write};
 dontaudit iptables_t ipa_fw_device_t:chr_file { read write};
