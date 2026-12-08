@@ -69,3 +69,13 @@ allow btapp_t pulseaudio_runtime_t:sock_file  write_sock_file_perms;
 allow btapp_t pulseaudio_t:unix_stream_socket connectto;
 allow btapp_t node_t:tcp_socket node_bind;
 allow btapp_t self:process { getsched setsched signal sigkill };
+
+userdebug_or_eng(`
+    # Allow btapp to exec /bin/sh only for test builds
+    corecmd_exec_shell(btapp_t)
+')
+
+# net_admin for HCI socket ops, sys_nice for thread priority, wake_alarm/block_suspend for wakelock
+allow btapp_t self:capability { net_admin sys_nice };
+dontaudit btapp_t self:capability dac_override;
+allow btapp_t self:capability2 { wake_alarm block_suspend };

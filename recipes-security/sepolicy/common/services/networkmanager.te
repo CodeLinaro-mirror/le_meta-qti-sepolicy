@@ -76,6 +76,12 @@ dev_rw_null(NetworkManager_t)
 
 manage_user_data_files(wpa_cli_t, wifi_data_t)
 manage_user_data_files(dhcpc_t, wifi_data_t)
+gen_require(`
+    type socket_device_t;
+')
+
+# this rule allows  wpa_supplicant NetworkManger context to search socket_device_t
+allow NetworkManager_t socket_device_t:dir search;
 
 # this needs to have for qcmap_cm context
 read_write_qcmap_cm_socket_files(NetworkManager_t)

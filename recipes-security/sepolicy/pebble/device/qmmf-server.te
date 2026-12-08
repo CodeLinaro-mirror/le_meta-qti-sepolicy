@@ -9,7 +9,11 @@ gen_require(`
     type perf_hal_socket_t;
     type perf_hal_t;
     type gpu_device_t;
+    type tmp_t;
 ')
+
+type vendor_etc_sensors_t;
+files_type(vendor_etc_sensors_t);
 
 allow qmmf_server_t binder_device_t:chr_file map;
 allow qmmf_server_t adsprpcd_t:file read_file_perms;
@@ -18,3 +22,5 @@ allow qmmf_server_t soc0_gpu_sysfs_t:file read_file_perms;
 allow qmmf_server_t perf_hal_socket_t:sock_file write_sock_file_perms;
 allow qmmf_server_t perf_hal_t:unix_stream_socket connectto;
 allow qmmf_server_t gpu_device_t:chr_file map;
+allow qmmf_server_t tmp_t:dir { search getattr };
+allow qmmf_server_t vendor_etc_sensors_t:dir getattr;

@@ -43,6 +43,7 @@ gen_require(`
     type fs_t;
     type net_conf_t;
     type systemd_unit_t;
+    type NetworkManager_unit_t;
     type udev_rules_t;
     type dbusd_etc_t;
     type dnsmasq_etc_t;
@@ -73,6 +74,8 @@ gen_require(`
     type post_boot_script_exec_t;
     type policy_config_t;
     type reset_reboot_initrc_exec_t;
+    type fbe_conf_file_t;
+    type urm_config_t;
 
 ')
 ########################################
@@ -91,11 +94,11 @@ allow overlay_etc_mounter_t overlay_t:chr_file manage_chr_file_perms;
 # Phase 2: copy-up (stashed credential second-check)
 ########################################
 # /etc overlay: full manage + relabel on copy-up target directories.
-allow overlay_etc_mounter_t { etc_t wifi_system_data_t adbd_system_data_t
-                              systemd_update_run_t bluetooth_conf_t leprop_system_data_t etc_sensors_t audio_hal_etc_t }:dir { manage_dir_perms relabel_dir_perms };
+allow overlay_etc_mounter_t { etc_t wifi_system_data_t adbd_system_data_t urm_config_t
+                              systemd_update_run_t bluetooth_conf_t leprop_system_data_t etc_sensors_t audio_hal_etc_t thermal_etc_t }:dir { manage_dir_perms relabel_dir_perms };
 # /etc overlay: full manage + relabel on copy-up target files.
-allow overlay_etc_mounter_t { etc_t etc_runtime_t systemd_update_run_t leprop_system_data_t etc_sensors_t
-                              bluetooth_conf_t adbd_system_data_t audio_hal_etc_t }:file { manage_file_perms relabel_file_perms };
+allow overlay_etc_mounter_t { etc_t etc_runtime_t systemd_update_run_t leprop_system_data_t urm_config_t etc_sensors_t
+                              bluetooth_conf_t adbd_system_data_t audio_hal_etc_t thermal_etc_t }:file { manage_file_perms relabel_file_perms };
 # /etc overlay: execute init scripts through overlay
 allow overlay_etc_mounter_t etc_t:file execute;
 # /etc overlay: symlink management
@@ -103,22 +106,29 @@ allow overlay_etc_mounter_t etc_t:lnk_file manage_lnk_file_perms;
 
 allow overlay_etc_mounter_t reset_reboot_initrc_exec_t:file { getattr execute read open };
 
+# through /etc overlay. lnk_file getattr needed for symlink stat.
+allow overlay_etc_mounter_t urm_config_t:lnk_file manage_lnk_file_perms;
 
 # /etc overlay: lower-inode directory traversal (second-check)
 allow overlay_etc_mounter_t { udev_rules_t modules_conf_t net_conf_t
                               systemd_unit_t dbusd_etc_t dnsmasq_etc_t
-                              cert_t alsa_etc_t }:dir list_dir_perms;
+                              cert_t alsa_etc_t
+                              fbe_conf_file_t }:dir list_dir_perms;
 # /etc overlay: lower-inode file reads (second-check)
 allow overlay_etc_mounter_t { udev_rules_t modules_conf_t net_conf_t
                               dbusd_etc_t dnsmasq_etc_t chronyd_conf_t
                               thermal_etc_t perf_hal_etc_t cert_t dhcp_etc_t
                               syslog_conf_t alsa_etc_t
-                              default_context_t file_context_t }:file read_file_perms;
+                              default_context_t file_context_t
+                              fbe_conf_file_t systemd_unit_t }:file read_file_perms;
+
 # /etc overlay: net_conf_t symlink reads
 allow overlay_etc_mounter_t net_conf_t:lnk_file read_lnk_file_perms;
 # /etc/selinux overlay: directory listing
 allow overlay_etc_mounter_t selinux_config_t:dir list_dir_perms;
 allow overlay_etc_mounter_t selinux_config_t:file read_file_perms;
+# /etc overlay: second-check for wpa_supplicant.service unit file getattr
+allow overlay_etc_mounter_t NetworkManager_unit_t:file { getattr };
 # /etc overlay: second-check for wifi libnl config directory
 allow overlay_etc_mounter_t wifi_data_t:dir { getattr };
 # /etc overlay: second-check for QMI security config file

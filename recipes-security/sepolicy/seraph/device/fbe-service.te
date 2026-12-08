@@ -64,7 +64,7 @@ allow fbe_service_t overlay_t:dir manage_dir_perms;
 # Allow initrc_t (shell script context and ExecStartPre shell wrapper) to access
 # /overlay during pre-transition steps — lefbe_mkdir.sh runs as initrc_t since it
 # is a shell script (no domain transition), and ExecStartPre wraps in /bin/sh.
-allow initrc_t overlay_t:dir { getattr search add_name write };
+allow initrc_t overlay_t:dir { getattr search add_name write create };
 
 # Allow fbe_service_t to read media-encryption.conf (labeled fbe_conf_file_t).
 allow fbe_service_t fbe_conf_file_t:file read_file_perms;
@@ -78,7 +78,8 @@ allow fbe_service_t fbe_secure_data_t:file rw_file_perms;
 allow fbe_service_t fbe_service_t:key { search };
 allow fbe_service_t smcinvoke_device_t:chr_file rw_chr_file_perms;
 allow fbe_service_t socket_device_t:dir search_dir_perms;
-allow fbe_service_t fbe_secure_data_t:file { create };
+allow fbe_service_t fbe_secure_data_t:file { create unlink rename };
+auditallow fbe_service_t fbe_secure_data_t:file { unlink rename };
 allow fbe_service_t firmware_t:dir search_dir_perms;
 allow fbe_service_t vendor_dmabuf_qseecom_heap_device_t:chr_file read_chr_file_perms;
 allow fbe_service_t self:process signal;
