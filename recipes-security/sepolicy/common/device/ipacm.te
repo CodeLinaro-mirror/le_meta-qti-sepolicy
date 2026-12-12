@@ -41,9 +41,11 @@ user_data_files_type(ipacm_data_t)
 type ipa_fw_initrc_exec_t;
 type ipa_fw_initrc_t;
 type ipa_fw_device_t;
+type ipa_diag_device_t;
 
 init_script_domain(ipa_fw_initrc_t, ipa_fw_initrc_exec_t)
 dev_node(ipa_fw_device_t)
+dev_node(ipa_diag_device_t)
 
 files_rw_qcmap_etc_data_files(ipa_fw_initrc_t);
 term_read_console(ipa_fw_initrc_t);
@@ -144,6 +146,7 @@ type ipacm_diag_exec_t;
 
 init_vendor_domain(ipacm_diag_t, ipacm_diag_exec_t)
 logging_send_syslog_msg(ipacm_diag_t)
+read_chr_files_pattern(ipacm_diag_t, device_t, ipa_diag_device_t)
 
 userdebug_or_eng(`
     rw_diag_dev(ipacm_diag_t)
