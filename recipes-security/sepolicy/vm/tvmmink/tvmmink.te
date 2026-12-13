@@ -36,6 +36,7 @@ gen_require(`
 type etc_t;
 type device_t;
 type smcinvoke_device_t;
+type tee_device_t;
 type tuicoreservice_dev_t;
 type tvmprelauncher_t;
 type tvmprelauncher_sock_t;
@@ -66,6 +67,7 @@ allow tvmmink_t self:socket { create bind getattr read connect write listen shut
 allow tvmmink_t self:vsock_socket create;
 allow tvmmink_t self:unix_stream_socket { accept listen };
 allow tvmmink_t smcinvoke_device_t:chr_file { getattr read write open ioctl };
+allow tvmmink_t tee_device_t:chr_file { getattr read write open ioctl };
 allow tvmmink_t tuicoreservice_dev_t:chr_file { getattr open read ioctl };
 allow tvmmink_t tvmprelauncher_t:unix_stream_socket connectto;
 allow tvmmink_t tvmprelauncher_sock_t:sock_file write;
