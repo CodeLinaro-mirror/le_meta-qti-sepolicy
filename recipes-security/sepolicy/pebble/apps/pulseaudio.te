@@ -8,11 +8,14 @@ gen_require(`
     type unconfined_t;
     type btapp_t;
     type bt_data_t;
+    type vendor_dmabuf_sc_tcm_heap_device_t;
 ')
 
 dontaudit pulseaudio_t self:capability sys_admin;
 #TODO:revisit this when facing any problem with path-/sys/power/wake_lock
 dontaudit pulseaudio_t sysfs_t:file append;
+
+allow pulseaudio_t vendor_dmabuf_sc_tcm_heap_device_t:chr_file getattr;
 
 allow pulseaudio_t perf_hal_socket_t:sock_file write_sock_file_perms;
 allow pulseaudio_t perf_hal_t:unix_stream_socket connectto;

@@ -5,6 +5,9 @@ dontaudit post_boot_script_t self:capability dac_override;
 
 filetrans_pattern(post_boot_script_t, perf_hal_data_t, perf_hal_data_scaling_t, file)
 
+type vendor_dmabuf_sc_tcm_heap_device_t;
+dev_node(vendor_dmabuf_sc_tcm_heap_device_t)
+
 gen_require(`
     type etc_t;
     type overlay_t;
@@ -16,6 +19,7 @@ gen_require(`
     type init_runtime_t;
     type syslogd_runtime_t;
     type devlog_t;
+    type syslogd_t;
     type system_dbusd_runtime_t;
     type cgroup_t;
 ')
@@ -35,6 +39,7 @@ allow post_boot_script_t init_runtime_t:sock_file write;
 allow post_boot_script_t syslogd_runtime_t:dir search;
 allow post_boot_script_t devlog_t:sock_file write;
 allow post_boot_script_t kernel_t:unix_dgram_socket sendto;
+allow post_boot_script_t syslogd_t:unix_dgram_socket sendto;
 allow post_boot_script_t proc_t:filesystem getattr;
 allow post_boot_script_t system_dbusd_runtime_t:dir search;
 allow post_boot_script_t init_t:dir search;
