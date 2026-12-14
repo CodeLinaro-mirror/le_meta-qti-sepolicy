@@ -11,6 +11,8 @@ gen_require(`
     type perf_hal_data_t;
     type perf_hal_data_scaling_t;
     type ts_hugepage_sysfs_t;
+    type device_t;
+    type gpu_device_t;
 ')
 
 filetrans_pattern(post_boot_script_t, perf_hal_data_t, perf_hal_data_scaling_t, file)
@@ -29,3 +31,9 @@ allow post_boot_script_t perf_hal_data_scaling_t:file manage_file_perms;
 
 allow post_boot_script_t ts_hugepage_sysfs_t:dir add_entry_dir_perms;
 allow post_boot_script_t ts_hugepage_sysfs_t:file { create write_file_perms };
+
+# init.post_boot.sh opens /dev/kgsl-3d0 once so KGSL/GMU completes
+# first-open; without it the SoC cannot enter AOSD in suspend.
+# The retry loop runs sleep (bin_t).
+corecmd_exec_bin(post_boot_script_t)
+read_chr_files_pattern(post_boot_script_t, device_t, gpu_device_t)
